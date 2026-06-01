@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860" role="img" aria-label="Agent flow diagram">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6fbff"/>
+      <stop offset="100%" stop-color="#eef4ff"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f9fbff"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#3d5a80"/>
+    </marker>
+    <style>
+      .title { font: 700 40px 'Avenir Next', 'Segoe UI', sans-serif; fill: #102a43; }
+      .subtitle { font: 500 18px 'Avenir Next', 'Segoe UI', sans-serif; fill: #486581; }
+      .box-title { font: 700 20px 'Avenir Next', 'Segoe UI', sans-serif; fill: #102a43; }
+      .box-text { font: 500 15px 'Avenir Next', 'Segoe UI', sans-serif; fill: #334e68; }
+      .label { font: 600 14px 'Avenir Next', 'Segoe UI', sans-serif; fill: #243b53; }
+      .edge { stroke: #3d5a80; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .edge-dash { stroke: #627d98; stroke-width: 2.5; stroke-dasharray: 8 8; fill: none; marker-end: url(#arrow); }
+      .chip { fill: #e8f1ff; stroke: #bfd7ff; stroke-width: 1.5; }
+      .box { fill: url(#card); stroke: #9fb3c8; stroke-width: 2; rx: 16; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="860" fill="url(#bg)"/>
+
+  <text x="700" y="70" text-anchor="middle" class="title">AI Research Agent - End-to-End Flow</text>
+  <text x="700" y="103" text-anchor="middle" class="subtitle">LangChain 1.x + Groq + Tool-Calling + Structured Output</text>
+
+  <rect class="box" x="80" y="170" width="250" height="120"/>
+  <text x="205" y="210" text-anchor="middle" class="box-title">User Input</text>
+  <text x="205" y="238" text-anchor="middle" class="box-text">Research query from CLI</text>
+  <text x="205" y="260" text-anchor="middle" class="box-text">e.g., "What is RL?"</text>
+
+  <rect class="box" x="390" y="150" width="310" height="170"/>
+  <text x="545" y="190" text-anchor="middle" class="box-title">Agent Orchestration</text>
+  <text x="545" y="220" text-anchor="middle" class="box-text">main.py</text>
+  <text x="545" y="245" text-anchor="middle" class="box-text">create_agent(...)</text>
+  <text x="545" y="268" text-anchor="middle" class="box-text">system prompt + schema format rules</text>
+  <text x="545" y="291" text-anchor="middle" class="box-text">tool selection + response handling</text>
+
+  <rect class="box" x="770" y="150" width="270" height="170"/>
+  <text x="905" y="190" text-anchor="middle" class="box-title">LLM Runtime</text>
+  <text x="905" y="220" text-anchor="middle" class="box-text">Groq Cloud API</text>
+  <text x="905" y="245" text-anchor="middle" class="box-text">Model: llama-3.1-8b-instant</text>
+  <text x="905" y="268" text-anchor="middle" class="box-text">Fast inference + tool calls</text>
+
+  <rect class="box" x="1120" y="170" width="220" height="120"/>
+  <text x="1230" y="210" text-anchor="middle" class="box-title">Final Answer</text>
+  <text x="1230" y="238" text-anchor="middle" class="box-text">Structured response</text>
+  <text x="1230" y="260" text-anchor="middle" class="box-text">printed to terminal</text>
+
+  <rect class="box" x="250" y="430" width="900" height="300"/>
+  <text x="700" y="468" text-anchor="middle" class="box-title">Tool Layer (tools.py)</text>
+
+  <rect class="box" x="300" y="500" width="250" height="180"/>
+  <text x="425" y="535" text-anchor="middle" class="box-title">search_tool</text>
+  <text x="425" y="563" text-anchor="middle" class="box-text">DuckDuckGo web search</text>
+  <text x="425" y="586" text-anchor="middle" class="box-text">Broad external context</text>
+  <text x="425" y="609" text-anchor="middle" class="box-text">Handled with safe fallback</text>
+
+  <rect class="box" x="575" y="500" width="250" height="180"/>
+  <text x="700" y="535" text-anchor="middle" class="box-title">wiki_tool</text>
+  <text x="700" y="563" text-anchor="middle" class="box-text">Wikipedia lookup</text>
+  <text x="700" y="586" text-anchor="middle" class="box-text">Focused reference source</text>
+  <text x="700" y="609" text-anchor="middle" class="box-text">Handled with safe fallback</text>
+
+  <rect class="box" x="850" y="500" width="250" height="180"/>
+  <text x="975" y="535" text-anchor="middle" class="box-title">save_tool</text>
+  <text x="975" y="563" text-anchor="middle" class="box-text">Appends timestamped text</text>
+  <text x="975" y="586" text-anchor="middle" class="box-text">to research_output.txt</text>
+  <text x="975" y="609" text-anchor="middle" class="box-text">Export for reporting</text>
+
+  <path class="edge" d="M330 230 L390 230"/>
+  <text x="360" y="214" text-anchor="middle" class="label">query</text>
+
+  <path class="edge" d="M700 230 L770 230"/>
+  <text x="735" y="214" text-anchor="middle" class="label">messages</text>
+
+  <path class="edge" d="M1040 230 L1120 230"/>
+  <text x="1080" y="214" text-anchor="middle" class="label">parsed answer</text>
+
+  <path class="edge-dash" d="M905 320 L905 420 L425 420 L425 500"/>
+  <text x="822" y="407" text-anchor="middle" class="label">tool call</text>
+
+  <path class="edge-dash" d="M905 320 L905 420 L700 420 L700 500"/>
+  <text x="905" y="407" text-anchor="middle" class="label">tool call</text>
+
+  <path class="edge-dash" d="M905 320 L905 420 L975 420 L975 500"/>
+  <text x="980" y="407" text-anchor="middle" class="label">tool call</text>
+
+  <path class="edge-dash" d="M425 680 L425 760 L905 760 L905 320"/>
+  <path class="edge-dash" d="M700 680 L700 740 L905 740 L905 320"/>
+  <path class="edge-dash" d="M975 680 L975 720 L905 720 L905 320"/>
+  <text x="860" y="704" text-anchor="middle" class="label">tool results back to model</text>
+
+  <rect class="chip" x="78" y="785" width="280" height="42" rx="21"/>
+  <text x="218" y="812" text-anchor="middle" class="label">Environment: .env (GROQ_API_KEY)</text>
+
+  <rect class="chip" x="375" y="785" width="260" height="42" rx="21"/>
+  <text x="505" y="812" text-anchor="middle" class="label">Schema: Pydantic parser</text>
+
+  <rect class="chip" x="652" y="785" width="310" height="42" rx="21"/>
+  <text x="807" y="812" text-anchor="middle" class="label">Dependency stack: langchain, langchain-groq</text>
+
+  <rect class="chip" x="978" y="785" width="340" height="42" rx="21"/>
+  <text x="1148" y="812" text-anchor="middle" class="label">Output artifact: research_output.txt (optional)</text>
+</svg>
